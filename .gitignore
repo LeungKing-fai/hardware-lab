@@ -1,0 +1,22 @@
+# 本机安装的开发套件（各自保留上游仓库）
+/sdk/
+
+# ESP-IDF 构建结果与本地配置，保留 sdkconfig.defaults 和 dependencies.lock
+build/
+managed_components/
+sdkconfig
+sdkconfig.old
+
+# 根目录只共享 VS Code 任务，当前工程和 SDK 路径留在本机
+**/.vscode/*
+!/.vscode/tasks.json
+.cache/
+__pycache__/
+
+# KiCad 自动备份、锁文件和窗口状态
+*-backups/
+*.kicad_prl
+~*.lck
+_autosave-*
+*.kicad_sch-bak
+*.kicad_pcb-bak

@@ -1,0 +1,40 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "编译当前工程",
+      "type": "process",
+      "command": "make",
+      "args": ["build"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": ["$gcc"]
+    },
+    {
+      "label": "检查当前工程的格式和命名",
+      "type": "process",
+      "command": "make",
+      "args": ["lint"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": ["$gcc"]
+    },
+    {
+      "label": "选择 ESP-IDF 工程",
+      "type": "process",
+      "command": "make",
+      "args": ["select", "PROJECT=${input:project}"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    {
+      "id": "project",
+      "type": "promptString",
+      "description": "输入 make list 列出的工程相对路径"
+    }
+  ]
+}

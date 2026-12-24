@@ -1,0 +1,14 @@
+# tools/lab.py 也读取这些目录名。每行使用 **/目录名/**。
+**/sdk/**
+**/build/**
+**/.cache/**
+**/managed_components/**
+**/vendor/**
+**/Vendor/**
+**/third_party/**
+**/third-party/**
+**/Third_Party/**
+**/Drivers/**
+**/Middlewares/**
+**/generated/**
+**/Generated/**
