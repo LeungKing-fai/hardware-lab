@@ -21,7 +21,10 @@ make build
 
 ## 学习资料
 
-Git 不跟踪空目录。各主题的目录会随首篇笔记一起提交。
+- [硬件术语总表](docs/hardware_terms.md) · 按板上标记查英文全称、中文含义和实际用途
+- [芯路城 ESP32-S3 开发板笔记](docs/embedded_development/esp32/xinlu_esp32s3/README.md) · [引脚定义图](docs/embedded_development/esp32/xinlu_esp32s3/pinout.jpg) · [原理图](docs/embedded_development/esp32/xinlu_esp32s3/schematic.pdf) · [尺寸图](docs/embedded_development/esp32/xinlu_esp32s3/dimensions.png) · [厂商资料索引](docs/embedded_development/esp32/xinlu_esp32s3/README.md#厂商资料索引)
+
+笔记按以下主题归档。尚无笔记的目录会随首篇笔记一起入库。
 
 | 主题 | 笔记目录 |
 | --- | --- |

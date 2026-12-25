@@ -16,6 +16,7 @@
 
 ## Agent skills
 
-- 处理规格、工单，阅读 [GitHub Issues 管理约定](docs/agents/issue-tracker.md)。
+- 处理规格或工单前，阅读 [GitHub Issues 管理约定](docs/agents/issue-tracker.md)。
+- 硬件调试中出现可复用的证据时，按[硬件调试记录](docs/agents/issue-tracker.md#硬件调试记录)主动查重、脱敏并起草。每次发布或更新前先请用户确认。
 - 分诊工单前，阅读[分诊标签](docs/agents/triage-labels.md)。
 - 探索领域术语或设计决策前，阅读[领域文档](docs/agents/domain.md)。

@@ -6,7 +6,11 @@
 
 ## 硬件准备
 
-编译无需开发板。验证串口输出需要一块 ESP32-S3 开发板和一根 USB 数据线，无需外接元件。程序使用默认 UART 控制台，开发板有多个 USB 接口时优先使用标有 UART 的接口。
+编译无需开发板。验证串口输出需要一块 ESP32-S3 开发板和一根 USB 数据线，无需外接元件。
+
+使用芯路城这款开发板时，元件面朝向自己、天线朝上，先接右侧的 **USB-ISP**。这个口通过 CH340C 连接本实验的主控制台 UART0，已验证烧录和串口输出。左侧 USB-OTG 仅验证了电脑能识别设备。其他型号请按对应板卡的原理图确认接口。
+
+[两个 USB-C 接口的区别](../../../docs/embedded_development/esp32/xinlu_esp32s3/README.md#两个-usb-c-接口) · [厂商资料索引](../../../docs/embedded_development/esp32/xinlu_esp32s3/README.md#厂商资料索引) · [硬件术语总表](../../../docs/hardware_terms.md)
 
 ## 工作原理
 
@@ -34,4 +38,4 @@ ESP32-S3 ready | count = 3
 
 ## 验证记录
 
-已在 Linux 下通过编译和 `make lint` 检查。尚未实板验证串口输出。
+已在 Linux 下通过编译和 `make lint` 检查。ESP32-S3 实板烧录校验通过，串口计数从 1 连续递增到 13。详见[串口与权限排查记录 #1](https://github.com/LeungKing-fai/hardware-lab/issues/1)。

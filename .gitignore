@@ -20,3 +20,6 @@ __pycache__/
 _autosave-*
 *.kicad_sch-bak
 *.kicad_pcb-bak
+
+# .obsidian
+.obsidian/
