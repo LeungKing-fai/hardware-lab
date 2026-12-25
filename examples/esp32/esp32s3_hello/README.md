@@ -1,27 +1,37 @@
-# ESP32-S3 串口示例
+# ESP32-S3 串口输出
 
-程序从 `main/main.cpp` 的 `app_main()` 开始，打印芯片信息和 ESP-IDF 版本，随后每秒输出计数。无需外接元件。
+## 实验目的
 
-## 编译
+通过串口查看编译目标、芯片核心数和 ESP-IDF 版本，观察 FreeRTOS 任务周期性输出的计数。
 
-在[仓库根目录](../../../)执行以下命令。选择工程后也可以在 VS Code 按 `Ctrl+Shift+B`。
+## 硬件准备
 
-```bash
-make select PROJECT=examples/esp32/esp32s3_hello
-make build
+编译无需开发板。验证串口输出需要一块 ESP32-S3 开发板和一根 USB 数据线，无需外接元件。程序使用默认 UART 控制台，开发板有多个 USB 接口时优先使用标有 UART 的接口。
+
+## 工作原理
+
+[main/main.cpp](main/main.cpp) 中的 `app_main()` 先打印一行启动信息。编译目标由 `CONFIG_IDF_TARGET` 指定。程序运行时通过 `esp_chip_info()` 读取芯片核心数，通过 `esp_get_idf_version()` 获取 ESP-IDF 版本。
+
+接着，任务从 1 开始循环打印计数。每次打印后，`vTaskDelay()` 让当前任务等待约 1 秒，期间调度器可以运行其他任务。
+
+## 实验步骤
+
+1. 按[快速开始](../../../README.md#快速开始)选择并编译本实验，确认生成 `build/esp32s3_hello.bin`。
+2. 连接开发板，在仓库根目录运行 `make current`，确认输出为 `examples/esp32/esp32s3_hello`。
+3. 按[烧录与串口监视](../../../docs/development_guide.md#烧录与串口监视)核对端口、烧录固件并打开监视器。
+
+## 预期结果
+
+启动时打印编译目标 `esp32s3`、芯片核心数和 ESP-IDF 版本，随后约每秒输出一行。
+
+```text
+ESP32-S3 ready | count = 1
+ESP32-S3 ready | count = 2
+ESP32-S3 ready | count = 3
 ```
 
-固件位于本工程的 `build/esp32s3_hello.bin`。需要直接使用 ESP-IDF 时，可在本工程目录的 Bash 终端中加载 `source ~/.espressif/tools/activate_idf_v6.1.1.sh`，再运行 `idf.py build`。
+如果在程序启动后才打开监视器，首行计数可能大于 1。观察后续计数是否持续递增即可。
 
-## 接上开发板后
+## 验证记录
 
-首次加入串口用户组后，注销并重新登录 Linux。用数据线连接开发板，如有标为 UART 的接口，优先使用它。此示例使用默认 UART 控制台。
-
-在仓库根目录运行 `make current`，确认显示 `examples/esp32/esp32s3_hello`。插拔开发板前后查看 `/dev/serial/by-id/`，确认新增的串口。烧录会覆盖板上的原程序。确认后将下面的示例端口换成实际端口，再分别执行。
-
-```bash
-make flash PORT=/dev/ttyUSB0
-make monitor PORT=/dev/ttyUSB0
-```
-
-看到 `ESP32-S3 ready | count = 1` 之类的计数持续增加，说明程序已运行。按 `Ctrl+]` 退出监视器。
+已在 Linux 下通过编译和 `make lint` 检查。尚未实板验证串口输出。

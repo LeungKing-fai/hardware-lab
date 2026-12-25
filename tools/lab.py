@@ -15,6 +15,10 @@ PREFIX = "${workspaceFolder}/"
 SHARED = ROOT / "components"
 SOURCE_DIRS = ("main", "src", "include", "components")
 SUFFIXES = {".c", ".cc", ".cpp", ".cxx", ".h", ".hh", ".hpp", ".hxx"}
+IDF_INCLUDE = re.compile(
+    r'^[ \t]*(?i:include)\s*\(\s*("?)\$(?:ENV)?\{IDF_PATH\}/tools/cmake/project\.cmake\1\s*\)',
+    re.MULTILINE,
+)
 
 
 def project_dirs():
@@ -26,20 +30,22 @@ def project_dirs():
 
 def is_idf_project(path):
     cmake = path / "CMakeLists.txt"
-    return cmake.is_file() and any(
-        "project.cmake" in line.split("#", 1)[0] for line in cmake.read_text().splitlines()
-    )
+    if not cmake.is_file():
+        return False
+    # 排除 CMake 的块注释（含 #[=[...]=]）和行注释，再匹配实际的 include 指令。
+    content = re.sub(r"#\[(=*)\[.*?\]\1\]|#[^\n]*", "", cmake.read_text(encoding="utf-8-sig"), flags=re.DOTALL)
+    return IDF_INCLUDE.search(content) is not None
 
 
 def settings():
-    if not SETTINGS.exists():
-        return {}
     try:
-        data = json.loads(SETTINGS.read_text())
-    except json.JSONDecodeError:
-        sys.exit("无法解析 .vscode/settings.json，请使用标准 JSON。原文件未改动。")
+        data = json.loads(SETTINGS.read_text(encoding="utf-8-sig"))
+    except FileNotFoundError:
+        return {}
+    except (UnicodeError, json.JSONDecodeError) as error:
+        raise ValueError("无法解析 .vscode/settings.json，请使用标准 JSON。原文件未改动。") from error
     if not isinstance(data, dict):
-        sys.exit(".vscode/settings.json 应为 JSON 对象。")
+        raise ValueError(".vscode/settings.json 应为 JSON 对象。原文件未改动。")
     return data
 
 
@@ -127,7 +133,11 @@ def main(action):
     available = [p for p in project_dirs() if is_idf_project(p)]
     override = os.getenv("PROJECT")
     if action == "list":
-        active = selected(available, None)
+        try:
+            active = selected(available, override)
+        except (OSError, ValueError) as error:
+            print(f"警告：{error} 仅列出候选工程，可用 PROJECT 指定目标。", file=sys.stderr)
+            active = None
         for p in available:
             print("*" if p == active else " ", p.relative_to(ROOT))
         if not available:
@@ -177,5 +187,5 @@ if __name__ == "__main__":
         main(sys.argv[1])
     except subprocess.CalledProcessError as error:
         sys.exit(error.returncode)
-    except OSError as error:
+    except (OSError, ValueError) as error:
         sys.exit(str(error))
