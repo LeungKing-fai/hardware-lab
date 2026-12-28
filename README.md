@@ -22,7 +22,8 @@ make build
 ## 学习资料
 
 - [硬件术语总表](docs/hardware_terms.md) · 按板上标记查英文全称、中文含义和实际用途
-- [芯路城 ESP32-S3 开发板笔记](docs/embedded_development/esp32/xinlu_esp32s3/README.md) · [引脚定义图](docs/embedded_development/esp32/xinlu_esp32s3/pinout.jpg) · [原理图](docs/embedded_development/esp32/xinlu_esp32s3/schematic.pdf) · [尺寸图](docs/embedded_development/esp32/xinlu_esp32s3/dimensions.png) · [厂商资料索引](docs/embedded_development/esp32/xinlu_esp32s3/README.md#厂商资料索引)
+- [芯路城 ESP32-S3 开发板笔记][board] · [引脚定义图][pinout] · [原理图][schematic] · [尺寸图][dimensions] · [厂商资料索引][resources]
+- 硬件问答 · [为什么 IO19 是模组第 13 脚，却接到排针第 20 脚？][io19]
 
 笔记按以下主题归档。尚无笔记的目录会随首篇笔记一起入库。
 
@@ -39,3 +40,10 @@ make build
 
 - [开发指南](docs/development_guide.md) · 环境配置、工程切换、编译烧录和代码检查
 - [工程约定](docs/project_conventions.md) · 目录组织、文件命名、固件与硬件设计
+
+[board]: docs/embedded_development/esp32/xinlu_esp32s3/README.md
+[pinout]: docs/embedded_development/esp32/xinlu_esp32s3/pinout.jpg
+[schematic]: docs/embedded_development/esp32/xinlu_esp32s3/schematic.pdf
+[dimensions]: docs/embedded_development/esp32/xinlu_esp32s3/dimensions.png
+[resources]: docs/embedded_development/esp32/xinlu_esp32s3/README.md#厂商资料索引
+[io19]: docs/questions/io19_pin_mapping.md
