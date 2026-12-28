@@ -23,3 +23,6 @@ _autosave-*
 
 # .obsidian
 .obsidian/
+
+# 个人采购、核价和实物库存仅在本机保存
+/materials/local/

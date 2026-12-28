@@ -4,6 +4,7 @@
 
 | 路径 | 用途 |
 | --- | --- |
+| [`materials/`](../materials/README.md) | 按物料编号查选型依据、图纸和验证记录。个人采购与库存保存在 Git 忽略的 `materials/local/` |
 | `docs/<topic>/` | 按[学习主题](../README.md#学习资料)整理笔记 |
 | `examples/<platform>/<experiment>/` | 单项实验，实验说明与代码放在一起 |
 | `projects/<project>/` | 综合项目，按需建立 `firmware/`、`hardware/` 和 `docs/` |

@@ -6,11 +6,16 @@
 
 ## 硬件准备
 
-编译无需开发板。验证串口输出需要一块 ESP32-S3 开发板和一根 USB 数据线，无需外接元件。
+编译无需开发板。验证串口输出需用以下两件物料，无需外接元件。
 
-使用芯路城这款开发板时，元件面朝向自己、天线朝上，先接右侧的 **USB-ISP**。这个口通过 CH340C 连接本实验的主控制台 UART0，已验证烧录和串口输出。左侧 USB-OTG 仅验证了电脑能识别设备。其他型号请按对应板卡的原理图确认接口。
+| 需求 | 数量 | 选用依据 |
+| --- | --- | --- |
+| ESP32-S3 开发板 | 1 块 | 已验证 [MAT-000001 ESP32-S3](../../../materials/parts/mat_000001_esp32s3/README.md)。换板时需确认烧录接口与 UART0 的连接 |
+| USB 数据线 | 1 根 | 板端为 USB-C，电脑端按主机选择，需支持数据传输 |
 
-[两个 USB-C 接口的区别](../../../docs/embedded_development/esp32/xinlu_esp32s3/README.md#两个-usb-c-接口) · [厂商资料索引](../../../docs/embedded_development/esp32/xinlu_esp32s3/README.md#厂商资料索引) · [硬件术语总表](../../../docs/hardware_terms.md)
+使用 MAT-000001 时，元件面朝向自己、天线朝上，先接右侧的 **USB-ISP**。这个口通过 CH340C 连接本实验的主控制台 UART0，已验证烧录和串口输出。左侧 USB-OTG 仅验证了电脑能识别设备。其他型号请按对应板卡的原理图确认接口。
+
+[两个 USB-C 接口的区别](../../../materials/parts/mat_000001_esp32s3/README.md#两个-usb-c-接口) · [厂商资料索引](../../../materials/parts/mat_000001_esp32s3/README.md#厂商资料索引) · [硬件术语总表](../../../docs/hardware_terms.md)
 
 ## 工作原理
 
