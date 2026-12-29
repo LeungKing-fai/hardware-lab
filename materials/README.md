@@ -26,6 +26,7 @@
 | [MAT-000018](parts/components.md#直插-led) | 发光二极管 | 5 mm 直插 LED | 黄色偏黄绿外壳，发光颜色待核 | 只 |
 | [MAT-000019](parts/mat_000019_tft.md) | 显示 | 1.54 英寸 TFT 彩屏 | 240 × 240（RGB），8 针，已焊排针，驱动待核 | 块 |
 | [MAT-000020](parts/mat_000020_adxl345.md) | 传感器 | GY-291 三轴加速度模块 | 板标 ADXL345，8 针，已焊排针 | 块 |
+| [MAT-000021](parts/mat_000021_ut39c_plus/README.md) | 测量工具 | 优利德 UNI-T UT39C+ 数字万用表 | 4000 计数，三插孔，通断与二极管共用档位 · [中文说明书](parts/mat_000021_ut39c_plus/manual_zh.pdf) | 台 |
 
 [杜邦线接法](parts/prototyping.md#杜邦线) · [组合装拆分](parts/components.md#组合装)
 
