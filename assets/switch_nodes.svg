@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 420 162" role="img" aria-labelledby="title desc">
+    <title id="title">这只四脚按键的内部连接</title>
+    <desc id="desc">1 和 2 始终相通，4 和 3 始终相通。松开时两组断开，按下时两组接通。</desc>
+    <style>
+        text { font: 17px "Noto Sans CJK SC", sans-serif; text-anchor: middle; fill: #213c3b }
+        .wire { fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round }
+        circle { fill: #fff; stroke: currentColor; stroke-width: 3 }
+        .caption { font-weight: bold; font-size: 16px }
+    </style>
+    <defs>
+        <g id="pair">
+            <path class="wire" d="M48 0H162"/>
+            <circle cx="48" r="5"/><circle cx="162" r="5"/>
+            <path d="M105 -3v6" class="wire"/>
+        </g>
+        <g id="contacts">
+            <use xlink:href="#pair" y="54"/>
+            <path class="wire" d="M105 54V73M105 104V123"/>
+            <circle cx="105" cy="73" r="4"/><circle cx="105" cy="104" r="4"/>
+            <text x="26" y="60">1</text><text x="184" y="60">2</text>
+            <text x="26" y="129">4</text><text x="184" y="129">3</text>
+        </g>
+    </defs>
+    <path stroke="#cddbd4" d="M210 16v130"/>
+    <g color="#286458">
+        <text x="105" y="24" class="caption">松开 · 两组</text>
+        <use xlink:href="#contacts"/>
+        <use xlink:href="#pair" y="123"/>
+        <path d="M103 101L85 76" class="wire"/>
+    </g>
+    <g transform="translate(210 0)" color="#ac431f">
+        <text x="105" y="24" class="caption">按下 · 接通</text>
+        <use xlink:href="#contacts"/>
+        <use xlink:href="#pair" y="123"/>
+        <path d="M105 77V100" class="wire"/>
+    </g>
+</svg>

@@ -8,10 +8,10 @@
 
 ## 硬件调试记录
 
-每条 Issue 围绕一个可观察的故障现象。排查得到可复用的证据后就可以起草，根因尚未确定时标明待验证项。参见[调试模板](../../.github/ISSUE_TEMPLATE/hardware_debug.md)和[串口烧录案例 #1](https://github.com/LeungKing-fai/hardware-lab/issues/1)。
+每条 Issue 围绕一个可观察的故障现象。排查得到可复用的证据后就可以起草，根因尚未确定时标明待验证项。参见[调试模板][debug_template]和[串口烧录案例 #1][serial_issue]。
 
 1. **先查重**　用型号、现象或原始报错搜索开放和已关闭的 Issue，例如 `gh issue list --state all --search '"No esp32s3 device found"'`。阅读相似记录的正文和评论。同一现象的不同原因在原单分开说明，复发时优先补充原单。
-2. **整理证据**　标题写明平台、环境和故障现象。正文概括排查过程、无效尝试和解决办法。用到终端时单列「命令行排查」，按下方[记录方法](#命令行排查)整理。后续进展写入评论。
+2. **整理证据**　标题写明平台、环境和故障现象。正文概括排查过程、无效尝试和解决办法。用到终端时单列「命令行排查」，按下方[记录方法][cli_diagnostics]整理。后续进展写入评论。
 3. **选择标签**　用 `debug` 标记调试案例，按需搭配 `platform:<平台系列>` 和 `topic:<技术主题>`。例如 ESP32-S3 的串口问题使用 `platform:esp32` 和 `topic:serial`。优先复用已有标签，具体型号和系统写在标题或正文。调试记录不使用任务分诊或 `wayfinder:*` 标签。
 4. **发布前确认**　仓库公开，去掉用户名、主机名、私人路径、设备唯一标识和凭据。每次先向用户展示脱敏草稿、拟用标签和状态变更，确认后再创建或更新 Issue、追加评论或新增标签。
 5. **实测后关闭**　排查中保持 Open。实测通过后单独评论验证方法、实际结果和结论，再关闭 Issue。检索历史案例时包含已关闭的记录，例如 `gh issue list --state all --label debug --label topic:serial`。
@@ -42,3 +42,7 @@
   或 `wayfinder:task`，不混用分诊标签。
 - 按主单顺序选取第一条未关闭、无人认领且无未解决依赖的子单，先指派给自己。
 - 评论结论并关闭子单，再将一句话摘要和链接写入主单的 `Decisions so far`。
+
+[debug_template]: ../../.github/ISSUE_TEMPLATE/hardware_debug.md
+[serial_issue]: https://github.com/LeungKing-fai/hardware-lab/issues/1
+[cli_diagnostics]: #命令行排查

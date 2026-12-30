@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 154" role="img" aria-labelledby="t">
+    <title id="t">四脚微动开关俯视图，左上起顺时针编号</title>
+    <defs>
+        <linearGradient id="metal" x2="0.85" y2="1">
+            <stop stop-color="#f7f8ed"/><stop offset=".48" stop-color="#c1cdc8"/><stop offset="1" stop-color="#f1f3e9"/>
+        </linearGradient>
+    </defs>
+    <g stroke="#385558" stroke-width="1.5">
+        <path d="M42 37h156v12H42zM42 105h156v12H42z" fill="url(#metal)"/>
+        <rect x="69" y="26" width="102" height="106" rx="11" fill="#354948"/>
+        <rect x="69" y="23" width="102" height="102" rx="10" fill="url(#metal)"/>
+        <circle cx="120" cy="74" r="33" fill="#9eaca6"/>
+        <circle cx="120" cy="74" r="27" fill="#273835"/>
+        <circle cx="120" cy="71" r="24" fill="#405350"/>
+        <path d="M104 61a21 21 0 0 1 32 0" fill="none" stroke="#69807a" stroke-linecap="round"/>
+    </g>
+    <g fill="#425956">
+        <circle cx="81" cy="35" r="4"/><circle cx="159" cy="35" r="4"/>
+        <circle cx="81" cy="113" r="4"/><circle cx="159" cy="113" r="4"/>
+    </g>
+    <g text-anchor="middle" fill="#056658" font-family="monospace" font-weight="bold" font-size="18">
+        <text x="26" y="50">1</text><text x="214" y="50">2</text>
+        <text x="214" y="118">3</text><text x="26" y="118">4</text>
+    </g>
+</svg>

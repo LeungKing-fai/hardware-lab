@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>02 · 按键与 GPIO 上拉、下拉 | Hardware Lab</title>
+    <link rel="stylesheet" href="../assets/lesson.css">
+    <link rel="stylesheet" href="../assets/gpio_pulls.css">
+    <script defer src="../assets/lesson.js"></script>
+    <script defer src="../assets/gpio_pulls.js"></script>
+</head>
+<body class="pulls">
+<header class="top">
+    <a class="brand" href="../README.md"><span aria-hidden="true"></span>Hardware Lab</a>
+    <nav aria-label="课程导航"><a href="0001-continuity.html">← 第一课</a><a href="#voltage">电压与电平</a><a href="#contacts">四脚按键</a><a href="#practice">预测</a><a href="../reference/gpio_pulls.html">速查与打印 ↗</a></nav>
+</header>
+<main>
+    <div class="intro">
+        <p class="eyebrow">桌面温湿度监测仪　/　02　·　读图练习</p>
+        <h1>按键松开，GPIO 为什么还能读到 1？</h1>
+        <p class="lead">你测出 1–3 脚松开时断、按下时通。现在用它做监测仪的按键。GPIO 是芯片的通用输入输出引脚，这里用作输入，根据 <strong>A 点相对地（GND）的电压</strong>判断高低电平。图中的 3.3 V 是电源正端，GND 是电压零点，A 是信号输入端。先猜一猜，按键断开后，A 还连着哪里？</p>
+    </div>
+    <section data-pulls aria-label="上拉与下拉电路对照">
+        <div class="interactive" hidden>
+            <div class="row pull-controls">
+                <h2><span>01</span>看 A 点</h2>
+                <div class="row" role="group" aria-label="同时改变两幅图的按键状态">
+                    <button type="button" data-press="false" aria-pressed="true">松开</button>
+                    <button type="button" data-press="true" aria-pressed="false">按下</button>
+                </div>
+            </div>
+            <div class="pull-views" aria-hidden="true">
+                <div class="pull-view"><img src="../assets/gpio_pulls.svg" alt=""></div>
+                <div class="pull-view down"><img src="../assets/gpio_pulls.svg" alt=""></div>
+            </div>
+            <div class="pull-reading" role="status" aria-atomic="true">
+                <p data-reading="false"><strong>松开，开关断开。</strong> GPIO 输入几乎不取电流，10 kΩ 电阻两端几乎没有压降。A 的电压就接近电阻另一端的电压。上拉时 A 约为 3.3 V，读 1。下拉时 A 约为 0 V，读 0。先预测两边的读数会怎么变，再点「按下」。</p>
+                <p data-reading="true" hidden><strong>按下，开关闭合。</strong> 上拉图里 A 经闭合开关接地，约为 0 V，读 0。下拉图里 A 经闭合开关接电源，约为 3.3 V，读 1。两图的电阻都承受 3.3 V，流过电阻和开关的电流约为 3.3 V ÷ 10 kΩ = 0.33 mA。再点「松开」看看。</p>
+            </div>
+        </div>
+        <div class="static">
+            <h2><span>01</span>开关改变 A 点的电压，GPIO 始终看 A 对地电压</h2>
+            <img class="pull-sheet" src="../assets/gpio_pulls.svg" alt="上拉时，松开读 1，按下接地读 0。下拉时，松开读 0，按下接 3.3 V 读 1。">
+            <p>松开时，输入电流近似为零，电阻两端几乎没有压降。按下时，电阻两端有 3.3 V，流过电阻和开关的电流约为 0.33 mA。</p>
+        </div>
+        <p class="note">这里只看理想稳态，不接实物。两图是独立电路，GPIO 为高阻输入，内部上下拉关闭。10 kΩ 是示例外接电阻。图中数值均为计算值。<a href="#source-pull">电路原理 ↗</a></p>
+        <p><strong>上下拉按电阻接向哪一端来命名。</strong> 从 A 沿电阻走，另一端接 3.3 V 就是上拉，接 GND 就是下拉。把图旋转半圈，接线没有变，名称也不变。</p>
+        <details>
+            <summary>如果把电阻整个拿掉，留下断口呢？</summary>
+            <p>假设没有其他连接，松开时 A 既不接电源也不接地，叫作<strong>悬空</strong>。读数可能受干扰，不能保证是 0 或 1。保留电阻能让松开时有确定电平，按下时又能限流。把电阻换成导线会让按下的开关把电源和地直接连通。</p>
+        </details>
+    </section>
+    <section id="voltage">
+        <h2>同一张图，先说清比较哪两点</h2>
+        <p><span class="rotate">把上拉图横过来看。</span>令电源正端为 P，地为 GND。<strong>电压就是两点的电势差</strong>，X 相对 Y 的电压等于 X 的电势减去 Y 的电势。交换顺序，正负号也随之改变。<a class="cite" href="#source-voltage">[原理]</a></p>
+        <div class="voltage-comparison">
+            <a href="../assets/voltage_pairs.svg"><img src="../assets/voltage_pairs.svg" alt="上拉电路，松开时电阻压降为 0 V，GPIO 输入电压为 3.3 V。按下时电阻压降为 3.3 V，GPIO 输入电压为 0 V。"></a>
+            <div>
+                <p><strong>电阻压降看 P 和 A。</strong> 从 P 经过电阻到 A，电势降低了多少？按这个方向，压降等于 P 的电势减 A 的电势，也等于沿这个方向的电流乘以电阻。</p>
+                <p><strong>GPIO 看 A 和 GND。</strong> 松开时电流近似为零，电阻压降也近似为零，A 就和 P 一样高。把地定为 0 V，A 比地高 3.3 V，所以算 3.3 − 0 = 3.3 V。</p>
+                <p><strong>直连看路径。</strong> 按下后，A 到地只经过导线和闭合的触点，可以看作同一个节点。反过来，松开时 P 与 A 之间也约为 0 V，却隔着 10 kΩ 电阻。仅凭等电位无法判定两点直连。</p>
+            </div>
+        </div>
+        <div class="level-check" data-level-check>
+            <h3>电压连续变化，数字输入怎么判？</h3>
+            <p>电平表示信号相对地的电压高低。无论按键如何动作，数字输入都用同一组电压范围来识别 0 和 1。<a href="https://documentation.espressif.com/esp32-s3_datasheet_cn.pdf#page=62">ESP32-S3 规格书表 5-4</a> 给出了输入低电平上限和高电平下限。这里取引脚供电 3.3 V、25 °C，只看 0 到 3.3 V。</p>
+            <div class="level-slider" hidden>
+                <div class="row">
+                    <label for="signal">拖动 A 对地电压</label>
+                    <output for="signal" aria-live="polite"></output>
+                </div>
+                <input id="signal" type="range" min="0" max="3300" step="1" value="3300" aria-describedby="level-hint">
+            </div>
+            <div class="level-band" aria-hidden="true"><span>低电平</span><span>读值无保证</span><span>高电平</span></div>
+            <div class="level-scale" aria-hidden="true"><span>0 V</span><span>0.825 V</span><span>2.475 V</span><span>3.3 V</span></div>
+            <p class="note" id="level-hint">不超过 0.825 V（3.3 × 0.25）能可靠读 0，达到 2.475 V（3.3 × 0.75）能可靠读 1。两者之间可能读到 0 或 1，设计时不能依赖某个结果。</p>
+            <p class="note level-tip" hidden>试试 3.0 V、1.5 V、0 V。滑块只演示输入电压的判读范围，不会改变上方的电路。</p>
+        </div>
+        <p class="print-only">上拉松开时，电阻两端 P 和 A 都约为 3.3 V，压降约为 0 V。它们仍隔着电阻。GPIO 看 A 和 GND，输入电压为 3.3 − 0 = 3.3 V。按下后，A 经开关直连地，输入约为 0 V。</p>
+        <p class="print-only">ESP32-S3 示例（引脚供电 3.3 V、25 °C），0 至 0.825 V 可判低，2.475 至 3.3 V 可判高。中间范围的读数无保证。见规格书表 5-4。</p>
+    </section>
+    <section id="contacts">
+        <h2><span>02</span>把四只脚还原成一个开关</h2>
+        <p>把你<a href="../examples/electronics/continuity/README.md#六对引脚与面包板变式">实测的六对脚</a>画出来。1 和 2 是同一端的两个引脚，3 和 4 是另一端的两个引脚。每端有两个位置可接线。按下时，中间的触点把两组接在一起。</p>
+        <figure class="pinout">
+            <img src="../assets/switch_top.svg" alt="俯视这只按键，从左上开始顺时针标为 1、2、3、4。">
+            <img src="../assets/switch_nodes.svg" alt="松开时 1 和 2 已相连，4 和 3 已相连。按下时两组再接通。">
+        </figure>
+        <p><strong>要检测变化，从每组各取一脚。</strong> 1–3、1–4、2–3、2–4 都可以。这里沿用你的编号，换器件或转方向后先核对分组。<a href="#source-switch">对照四脚按键实例 ↗</a></p>
+    </section>
+    <section id="practice">
+        <h2><span>03</span>预测 GPIO 读数</h2>
+        <p class="note">每题都按「松开 → 按下」作答。用手指从 A 沿导线走一遍，再选答案。这里的选择仅用于练习。</p>
+        <div class="question" data-answer="00">
+            <p id="q1"><strong>第一题</strong>　保留上拉电阻，A 接 1 脚，GND 接 2 脚。按下前后读数是多少？</p>
+            <div class="row" role="group" aria-labelledby="q1" hidden>
+                <button type="button" value="10" data-hint="1–3 才会这样变化。松开时 1 和 2 之间有没有直接连线？">1 → 0</button>
+                <button type="button" value="00" data-hint="1–2 始终相通，A 始终接地。按下只会多接入另一组脚，程序看不到变化。">0 → 0</button>
+                <button type="button" value="01" data-hint="按下后，1 到 2 的通路还在。A 能脱离 GND 吗？">0 → 1</button>
+                <button type="button" value="11" data-hint="上拉经过电阻，1 到 2 却是直通。先从 A 沿直连的线找 GND。">1 → 1</button>
+            </div>
+            <p class="answer" role="status"></p>
+            <details><summary>核对第一题</summary><p>0 → 0。1–2 始终相通，A 始终接地。</p></details>
+            <p class="print-only">松开 ______　按下 ______　判断依据 ______________________________</p>
+        </div>
+        <div class="question" data-answer="01">
+            <p id="q2"><strong>第二题</strong>　改用下拉电阻，A 接 2 脚，3.3 V 接 4 脚。按下前后读数是多少？</p>
+            <div class="row" role="group" aria-labelledby="q2" hidden>
+                <button type="button" value="00" data-hint="松开时判断正确。按下时 2–4 已经接通，沿 4 脚往外看。">0 → 0</button>
+                <button type="button" value="11" data-hint="按下时判断正确。松开时 2–4 断开，沿电阻另一端找默认电平。">1 → 1</button>
+                <button type="button" value="10" data-hint="这是上拉配合接地开关的顺序。图中的下拉电阻接到哪一端？">1 → 0</button>
+                <button type="button" value="01" data-hint="松开时电阻把 A 拉到 0 V。按下时 2–4 接通，A 直达 3.3 V。再松开就回到 0。">0 → 1</button>
+            </div>
+            <p class="answer" role="status"></p>
+            <details><summary>核对第二题</summary><p>0 → 1。松开时 A 经电阻接地，按下时 A 经 2–4 接到 3.3 V。</p></details>
+            <p class="print-only">松开 ______　按下 ______　判断依据 ______________________________</p>
+        </div>
+    </section>
+    <footer>
+        <h2>回到监测仪</h2>
+        <p>程序需要知道哪个电平代表按下。ESP32-S3 也可以通过配置开启芯片内部的上拉或下拉，图中的 10 kΩ 只用于举例。把两题的判断依据告诉 AI，哪一段线看不懂就指给它看。下次换一对脚，先画图再核对。实际引脚和电平留到实板实验确认。</p>
+        <ol class="sources">
+            <li>优先看<a href="https://docs.espressif.com/projects/esp-idf/zh_CN/v6.1.1/esp32s3/api-reference/peripherals/gpio.html">乐鑫 · ESP32-S3 GPIO</a>，找出输入模式、内部上下拉设置和 <code>gpio_get_level()</code> 的含义。</li>
+            <li id="source-pull"><a href="https://www.electronics-tutorials.ws/logic/pull-up-resistor.html">Electronics Tutorials · 上拉、下拉与悬空输入</a></li>
+            <li id="source-voltage"><a href="https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Introduction_to_Electric_Power_Systems_%28Kirtley%29/01%3A_Review_of_network_theory/1.03%3A_Node_Voltages_and_Reference">Kirtley · 节点电压与参考点</a></li>
+            <li id="source-switch"><a href="https://learn.adafruit.com/adafruit-arduino-lesson-6-digital-inputs/push-switches">Adafruit · 四脚按键的两组触点</a></li>
+        </ol>
+        <nav><a href="0001-continuity.html">返回第一课</a><a href="../reference/gpio_pulls.html">四种状态速查</a><a href="../docs/questions/gpio_pulls.md" target="_blank" rel="noopener">本课问答 · Markdown ↗</a><a href="../docs/learning_path.md">学习路线</a><a href="#practice">再做两题 ↑</a></nav>
+    </footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 484 404" width="484" height="404" role="img" aria-labelledby="title desc">
+    <title id="title">上拉电路中，电阻压降和 GPIO 输入电压比较的两对点</title>
+    <desc id="desc">P 是 3.3 V 电源，A 是 GPIO 输入，GND 是 0 V。松开时 P 减 A 等于 0 V，A 减 GND 等于 3.3 V。按下时 P 减 A 等于 3.3 V，A 减 GND 等于 0 V。</desc>
+    <style>
+        text { font: 16px "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; text-anchor: middle; fill: #203a39 }
+        .bold { font-weight: 700 }
+        .head { font-weight: 700; font-size: 18px; text-anchor: start }
+        .result { font-weight: 700; text-anchor: end }
+        .value { font-weight: 700; font-size: 18px }
+        .r { fill: #9c3f22 }
+        .in { fill: #05665b }
+        .wire { fill: none; stroke: #2b4542; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round }
+        .point { fill: #233d39 }
+    </style>
+    <defs>
+        <g id="base">
+            <rect x="1" y="1" width="482" height="196" rx="11" fill="#fffefa" stroke="#cbd8cf"/>
+            <path d="M18 42H466" stroke="#e0e5df"/>
+            <text x="40" y="73" class="bold">P</text>
+            <text x="242" y="73" class="bold">A · GPIO</text>
+            <text x="444" y="73" class="bold">GND</text>
+            <path d="M40 89H110M172 89H316M370 89H444" class="wire"/>
+            <circle class="point" cx="40" cy="89" r="5"/>
+            <circle class="point" cx="242" cy="89" r="5"/>
+            <circle class="point" cx="444" cy="89" r="5"/>
+            <rect x="110" y="80" width="62" height="18" rx="1" fill="#edf2eb" stroke="#2b4542" stroke-width="2.5"/>
+            <text x="141" y="70">10 kΩ</text>
+            <text x="40" y="116">3.3 V</text>
+            <text x="444" y="116">0 V</text>
+            <path d="M40 124v7H240v-7" stroke="#9c3f22" stroke-width="1.8" fill="none"/>
+            <path d="M244 124v7H444v-7" stroke="#05665b" stroke-width="1.8" fill="none"/>
+            <text class="r" x="140" y="155">电阻压降　P − A</text>
+            <text class="in" x="344" y="155">输入电压　A − GND</text>
+        </g>
+        <g id="contacts" fill="white" stroke="#2b4542" stroke-width="2.5">
+            <circle cx="316" cy="89" r="4.8"/><circle cx="370" cy="89" r="4.8"/>
+        </g>
+    </defs>
+    <g>
+        <use xlink:href="#base"/>
+        <text x="19" y="29" class="head">上拉 · 松开</text>
+        <text x="464" y="29" class="result">高电平 · 读 1</text>
+        <path class="wire" d="M370 89L324 59"/>
+        <use xlink:href="#contacts"/>
+        <text x="242" y="116" class="bold">3.3 V</text>
+        <text class="r value" x="140" y="181">3.3 − 3.3 = 0 V</text>
+        <text class="in value" x="344" y="181">3.3 − 0 = 3.3 V</text>
+    </g>
+    <g transform="translate(0 206)">
+        <use xlink:href="#base"/>
+        <text x="19" y="29" class="head">上拉 · 按下</text>
+        <text x="464" y="29" class="result">低电平 · 读 0</text>
+        <path class="wire" d="M370 89H316"/>
+        <use xlink:href="#contacts"/>
+        <text x="242" y="116" class="bold">0 V</text>
+        <text class="r value" x="140" y="181">3.3 − 0 = 3.3 V</text>
+        <text class="in value" x="344" y="181">0 − 0 = 0 V</text>
+    </g>
+</svg>

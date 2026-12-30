@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>UT39C+ 插孔、档位与自检 | Hardware Lab</title>
+    <link rel="stylesheet" href="../assets/lesson.css">
+    <script defer src="../assets/lesson.js"></script>
+    <style>
+        .panel { display: grid; grid-template-columns: minmax(245px, 34%) 1fr; align-items: center; gap: 2.4rem; }
+        .panel img { display: block; width: 100%; max-width: 340px; margin: auto; }
+        .panel figcaption { text-align: center; margin-top: .55rem; }
+        .panel h2:not(:first-child) { margin-top: 1.35rem; }
+        .panel p + p { margin-top: .55rem; }
+        .panel b, td:first-child { color: var(--teal); }
+        td:first-child { font-weight: bold; }
+        .check { margin: 1rem 0; background: var(--pale); padding: 1rem 1.25rem; border-radius: .6rem; }
+        .check summary { min-height: 36px; }
+        .check[open] summary { border-bottom: 1px solid var(--line); }
+        .intro { padding: 1.6rem 0 .5rem; }
+        .intro h1 { font-size: clamp(1.6rem, 3.5vw, 2.3rem); }
+        @media screen and (max-width: 720px) {
+            .panel { grid-template-columns: 1fr; gap: 1.2rem; }
+            .panel img { max-width: 280px; }
+        }
+        @media print {
+            .panel { gap: 1.3rem; }
+            .intro, section, footer { padding: .55rem 0; }
+            .intro h1 { font-size: 1.7rem; }
+            .panel h2:not(:first-child) { margin-top: .7rem; }
+            .panel p + p { margin-top: .28rem; }
+            .panel img { max-width: 200px; }
+            .check, .screen-only { display: none; }
+            td, th { padding: .2rem; }
+            #dial { break-before: page; }
+        }
+    </style>
+</head>
+<body>
+<header class="top">
+    <a class="brand" href="../lessons/0001-continuity.html">Hardware Lab</a>
+    <nav aria-label="仪表导读"><a href="#test">自检</a><a href="#dial">档位表</a><button type="button" data-print>打印</button></nav>
+</header>
+<main>
+    <div class="intro">
+        <p class="eyebrow">第一课 · 上手练习　/　MAT-000021</p>
+        <h1>第一次用 UT39C+ 测通断</h1>
+        <aside class="safety"><b>只用万用表和两支表笔。</b> 桌上不接开发板、电池、插座或任何外部电路。确认后盖牢固、表笔绝缘无破损。握在护圈后方，切换档位前先移开两支笔尖。</aside>
+    </div>
+    <section class="panel">
+        <figure>
+            <img src="../assets/ut39c_plus.svg" alt="UT39C+ 自检位置。指示线向左对准二极管与蜂鸣符号。底部左孔空，中孔黑笔，右孔红笔。">
+            <figcaption>自检位置示意 · 省略部分量程刻度</figcaption>
+        </figure>
+        <div>
+            <h2><span>01</span>插孔决定表笔接到哪里</h2>
+            <p>让屏幕朝向自己，旋钮窄端的指示线先对准正上方 <b>OFF</b>。把带插头的一端插到底，尖的一端用来接触测点。</p>
+            <p><b>左 · 10A</b>　专供大电流档。本次留空。</p>
+            <p><b>中 · COM</b>　公共端，插黑笔。可理解为测量的参考端。</p>
+            <p><b>右 · VΩ μA mA °C</b>　多功能端，插红笔。通断、电阻、电压和小电流等共用此孔，具体功能由旋钮决定。</p>
+            <p class="note">屏幕右下方的四个小孔是三极管测试座。它旁边标有声波和 NCV 的位置是指示灯，表笔只插底部大孔。</p>
+            <h2><span>02</span>旋钮选档，按键选功能</h2>
+            <p>两支笔尖保持分开。旋钮指示线转到 <b>9 点钟方向</b>，在 <b>400 Ω</b> 和 <b>10 mF</b> 之间，找同时印有二极管和声波的那一格。开机约 2 秒全屏显示后进入测量。</p>
+            <p><b>SEL/REL</b>　共用档有两种功能。若在二极管模式，短按一次左键切到蜂鸣通断。已经在通断模式就不用按。说明书图 1 将此键标为 SELECT。</p>
+            <p><b>HOLD</b>　短按保持或释放读数。若屏幕有 H，短按解除。长按约 2 秒可开关背光。</p>
+        </div>
+    </section>
+    <section id="test">
+        <h2><span>03</span>只改变两支笔尖是否相碰</h2>
+        <p>表内提供很小的测试信号。两支金属尖相碰时，测试通路经过两根表线闭合。先预测哪一步会持续鸣响。<b>转档或按键时的一声短响是操作提示。</b></p>
+        <ol class="method">
+            <li><b>分开。</b> 等开机或换档的提示音结束，观察屏幕、红灯和声音。</li>
+            <li><b>轻碰。</b> 只让两支表笔的金属尖互相碰住一两秒。留意是短响还是持续鸣响，读出数字和单位。</li>
+            <li><b>再分开。</b> 看声音、红灯和显示是否恢复到刚开始的状态。</li>
+        </ol>
+        <details class="check">
+            <summary>做完后展开，核对声音、红灯和屏幕</summary>
+            <table>
+                <thead><tr><th>笔尖</th><th>预期现象</th><th>自己记下</th></tr></thead>
+                <tbody>
+                    <tr><td>分开</td><td>静音</td><td>开路时的屏幕字符</td></tr>
+                    <tr><td>轻碰并保持片刻</td><td>持续鸣响，红灯亮</td><td>稳定读数和单位</td></tr>
+                    <tr><td>再分开</td><td>静音，红灯熄灭</td><td>显示是否恢复</td></tr>
+                </tbody>
+            </table>
+            <p>若能重复这一变化，说明这次通断检查中表笔回路和蜂鸣功能有响应。它不能证明其他档位准确，也没有检验电流保险丝。</p>
+        </details>
+        <p class="print-only">预期结果　分开静音 → 轻碰并保持片刻时连续鸣响、红灯亮 → 分开静音、红灯熄灭。记录屏幕字符、数值和单位。</p>
+        <p>完成后分开笔尖，转回 <b>OFF</b>。把三次观察交给 AI 一起判断，先不接面包板。<a class="screen-only" href="../lessons/0001-continuity.html#record">填写第一课的「开始时的自检」</a></p>
+    </section>
+    <section id="dial">
+        <h2>读懂转盘上的符号</h2>
+        <p>从正上方 OFF 顺时针看。先用眼睛找位置，下面的档位不需要逐一试。符号决定测什么，同一组数字表示可选量程。例如 V⎓ 下的 4 表示 4 V 档，400m 表示 400 mV 档。</p>
+        <table>
+            <thead><tr><th>面板标记</th><th>用途</th><th>怎么记</th></tr></thead>
+            <tbody>
+                <tr><td>V~</td><td>交流电压</td><td>波浪线代表交流。本课不接市电。</td></tr>
+                <tr><td>NCV</td><td>非接触交流电场感应</td><td>没有报警也不能证明断电。</td></tr>
+                <tr><td>V⎓</td><td>直流电压</td><td>一实一虚两条线。以后看 3.3 V 电源会用到。</td></tr>
+                <tr><td>hFE</td><td>三极管电流放大倍数</td><td>使用右上方 NPN / PNP 测试座。</td></tr>
+                <tr><td>A~ / A⎓</td><td>交流 / 直流电流</td><td>电流测量需串联。禁止用电流档跨接电源两端。</td></tr>
+                <tr><td>°F / °C</td><td>温度</td><td>配 K 型温度探头，左键切换温标。</td></tr>
+                <tr><td>Hz</td><td>频率</td><td>每秒重复的次数。</td></tr>
+                <tr><td>10 mF</td><td>电容</td><td>自动量程，测量前须确认断电且电容已放电。</td></tr>
+                <tr><td>二极管 / 声波</td><td>正向压降 / 通断</td><td>前者看压降，后者判断是否有低阻通路。</td></tr>
+                <tr><td>Ω</td><td>电阻</td><td>读阻值。左侧最低量程 400 Ω，紧邻共用档。</td></tr>
+            </tbody>
+        </table>
+    </section>
+    <section>
+        <h2>与预期不同，先停在这一步</h2>
+        <p><b>有蜂鸣，屏幕却一直像 0L。</b> 先关机，对照孔上的字核对黑笔 COM、红笔 VΩ、10A 空。回到蜂鸣模式，若有 H 就短按 HOLD 解除。重新轻碰并保持两秒，观察红灯和读数是否变化。不要把 OL 读成零欧。若仍不变，停止测元件，保留面板照片供核查。</p>
+        <p><b>碰在一起没有持续鸣响。</b> 先分开笔尖，检查有无 H、低电量提示，确认旋钮在共用档且选择了蜂鸣功能。若需复查插孔和表线，先关机。仍异常就停止使用。</p>
+        <p><b>分开后仍然鸣响。</b> 确认笔尖没有搭在同一块金属上，分开后仍响就关机停用。不要改插 10A 孔试错。</p>
+        <p><b>相碰时有小读数。</b> 表线和接触点也有电阻。说明书保证 ≤10 Ω 时连续鸣响，两处静音界限的写法略有不同，不靠蜂鸣推算精确阻值。通断档开路显示按实物记录，不强求 OL。</p>
+        <p><b>下一次复习</b>　盖住图，指出两个表笔插孔和共用档，解释如何区分换档提示音和导通蜂鸣。</p>
+    </section>
+    <footer>
+        <p>优先对照随表的<a href="../materials/parts/mat_000021_ut39c_plus/manual_zh.pdf#page=1">中文说明书第 1 页</a>图 1、图 3、第八节及第九节第 3 项。开机和蜂鸣条件见<a href="../materials/parts/mat_000021_ut39c_plus/manual_zh.pdf#page=2">第 2 页</a>第九节第 12 项与第十节第 4 项。另见<a href="https://meters.uni-trend.com.cn/content/1289.html">优利德 UT39C+ 规格</a>。</p>
+        <nav><a href="../lessons/0001-continuity.html#predict">返回第一课</a><a href="continuity.html">通断测量速查</a></nav>
+    </footer>
+</main>
+</body>
+</html>

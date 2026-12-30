@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>通断测量速查 | Hardware Lab</title>
+    <link rel="stylesheet" href="../assets/lesson.css">
+    <script defer src="../assets/lesson.js"></script>
+</head>
+<body class="sheet">
+<header class="top">
+    <a class="brand" href="../README.md"><span aria-hidden="true"></span>Hardware Lab</a>
+    <nav aria-label="速查页导航"><a href="../lessons/0001-continuity.html">← 回到第一课</a><a href="ut39c_plus.html">UT39C+ 面板图</a><button type="button" data-print>打印速查页</button></nav>
+</header>
+<main>
+    <div class="intro">
+        <p class="eyebrow">工作台速查　/　01</p>
+        <h1>通断测量</h1>
+        <aside class="safety"><b>完全断电。</b> 拔掉 USB，断开电池和其他电源。只测独立开关、跳线和与电路隔离的空孔组。不要用通断档测带电电路或市电。插孔和档位不明确就先停下查本机手册。</aside>
+    </div>
+    <section>
+        <h2><span>01</span>每次先做对照</h2>
+        <ol class="method">
+            <li>UT39C+ 黑笔接中间 <b>COM</b>，红笔接右侧 <b>VΩ</b> 多功能孔，左侧 10A 留空。选蜂鸣与二极管共用档，必要时短按 SEL/REL 切到蜂鸣档。</li>
+            <li>表笔分开、轻碰、再分开。预期<b>静音 → 鸣响 → 静音</b>。若不符，复查插孔、档位、表笔和电池，先别判断元件。测完再做一次对照。</li>
+            <li>UT39C+ 在电阻 ≤10 Ω 时持续鸣响并亮红灯。蜂鸣不能证明电阻为零。记下表笔分开时的显示和相碰时的读数。</li>
+        </ol>
+    </section>
+    <section>
+        <h2><span>02</span>面包板中央区</h2>
+        <p>逐根测通两根公对公跳线，各插一孔，表笔分触外露端，避免两端互碰。不要硬塞表笔。没有独立空区或跳线时先测离板开关。</p>
+        <table aria-label="常见空面包板预期">
+            <thead><tr><th>孔位</th><th>常见分组</th><th>预期</th></tr></thead>
+            <tbody>
+                <tr><td>A2–E2</td><td>同行、同侧，一片簧片</td><td>通</td></tr>
+                <tr><td>E2–F2</td><td>同行、跨中缝，两片簧片</td><td>断</td></tr>
+                <tr><td>B2–B3</td><td>相邻两行，两片簧片</td><td>断</td></tr>
+            </tbody>
+        </table>
+        <p class="note">边缘电源轨另测，长轨可能分段。结果异常时先复核孔号、跳线、接触点和隔离条件，再换一组孔对照。</p>
+    </section>
+    <section>
+        <h2><span>03</span>离板开关</h2>
+        <div class="switch-grid">
+            <figure class="switch-figure">
+                <img src="../assets/switch_top.svg" width="240" height="154" alt="俯视四脚开关，左上起顺时针 1、2、3、4">
+                <figcaption>俯视，左上起顺时针编号</figcaption>
+            </figure>
+            <div>
+                <p>固定朝向，自行编号。四脚可依次测 1–2、1–3、1–4、2–3、2–4、3–4。每对都测松开、按住、再松开，记录声音及表显。</p>
+                <p><b>断 → 通 → 断</b>　能识别按下的常开触点。<br><b>通 → 通 → 通</b>　这对脚无法区分两种状态。</p>
+                <p>结果不稳时先自检再复测，记录原现象。别从示意图猜实际脚对。</p>
+            </div>
+        </div>
+    </section>
+    <footer>
+        <p>对照资料　<a href="../materials/parts/mat_000021_ut39c_plus/manual_zh.pdf#page=1">UT39C+ 中文说明书</a> · <a href="https://www.fluke.com/en-us/learn/blog/digital-multimeters/how-to-test-for-continuity">Fluke 通断测试</a> · Adafruit
+        <a href="https://learn.adafruit.com/multimeters/continuity">仪表显示</a> /
+        <a href="https://learn.adafruit.com/breadboards-for-beginners/breadboards">五孔簧片</a> /
+        <a href="https://learn.adafruit.com/breadboards-for-beginners/breadboard-tips-and-tricks">分段电源轨</a> /
+        <a href="https://learn.adafruit.com/adafruit-arduino-lesson-6-digital-inputs/push-switches">开关触点</a></p>
+        <nav><a href="../lessons/0001-continuity.html#record">填写实测记录 →</a><a href="../examples/electronics/continuity/README.md">纸面实验单</a></nav>
+    </footer>
+</main>
+</body>
+</html>

@@ -1,10 +1,10 @@
 # 原型搭建与收纳
 
-[物料目录](../README.md) · [库位规则](../guide.md#库存与库位)
+[物料目录][materials] · [库位规则][storage]
 
 ## 面包板
 
-**MAT-000002 · 400 孔**　两块并排，各插一排 [ESP32-S3 排针](mat_000001_esp32s3/README.md#面包板适配)。
+**MAT-000002 · 400 孔**　两块并排，各插一排 [ESP32-S3 排针][board_fit]。
 
 ## 杜邦线
 
@@ -17,3 +17,7 @@
 ## 收纳盒
 
 **MAT-000011 · 可拆分 15 格**　同款盒共用物料编号，每个盒单独编号。
+
+[materials]: ../README.md
+[storage]: ../guide.md#库存与库位
+[board_fit]: mat_000001_esp32s3/README.md#面包板适配

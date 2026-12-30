@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>按键输入 · 上拉和下拉速查 | Hardware Lab</title>
+    <link rel="stylesheet" href="../assets/lesson.css">
+    <link rel="stylesheet" href="../assets/gpio_pulls.css">
+    <script defer src="../assets/lesson.js"></script>
+</head>
+<body class="sheet">
+<header class="top">
+    <a class="brand" href="../README.md"><span aria-hidden="true"></span>Hardware Lab</a>
+    <nav aria-label="速查导航"><a href="../lessons/0002-gpio-pulls.html">回到交互图</a><a href="continuity.html">通断速查</a><button type="button" data-print>打印 A4</button></nav>
+</header>
+<main>
+    <div class="intro">
+        <p class="eyebrow">02　/　按键输入速查</p>
+        <h1>GPIO 始终看 A 对地的电压</h1>
+        <p>从 A 沿电阻走，另一端接电源叫上拉，接地叫下拉。图中按键用跨组的两只脚。松开时由电阻确定默认电平，按下时由闭合的开关把 A 接到另一端。</p>
+    </div>
+    <figure>
+        <a href="../assets/gpio_pulls.svg"><img class="pull-sheet" src="../assets/gpio_pulls.svg" alt="上拉松开为 3.3 V、读 1，按下为 0 V、读 0。下拉松开为 0 V、读 0，按下为 3.3 V、读 1。"></a>
+        <figcaption class="note">理想稳态示例，GPIO 为高阻输入，未启用内部上下拉。10 kΩ 为外接电阻示例。数值来自计算。</figcaption>
+    </figure>
+    <p class="note"><a href="../lessons/0002-gpio-pulls.html#voltage">电压与电平</a>　上拉松开时，电阻压降约为 3.3 − 3.3 = 0 V，A 对地约为 3.3 − 0 = 3.3 V。两个点等电位，仍可能隔着电阻。</p>
+    <section>
+        <h2>为什么要有这个电阻？</h2>
+        <p><strong>松开时确定电平。</strong> 输入几乎不取电流，电阻压降约为 0 V，所以 A 和电阻另一端几乎等电位。取走电阻并留下断口，如果没有其他连接，A 就会悬空，读数不可靠。</p>
+        <p><strong>按下时限流。</strong> 电阻承受 3.3 V，流过电阻和开关的电流约为 3.3 V ÷ 10 kΩ = 0.33 mA。GPIO 输入仍然几乎不取电流。</p>
+    </section>
+    <section>
+        <h2>按了却没有变化？</h2>
+        <p>按<a href="../examples/electronics/continuity/README.md#六对引脚与面包板变式">这只按键的实测编号</a>，从 {1, 2} 和 {3, 4} 中各选一脚。若选 1–2 或 3–4，所选的两只脚始终相通。还要排除面包板同一簧片把两端连在一起。</p>
+        <p class="note"><a href="../lessons/0002-gpio-pulls.html#practice">两题自测</a> · <a href="https://www.electronics-tutorials.ws/logic/pull-up-resistor.html">电路原理</a> · <a href="https://docs.espressif.com/projects/esp-idf/zh_CN/v6.1.1/esp32s3/api-reference/peripherals/gpio.html">乐鑫 ESP32-S3 GPIO</a></p>
+    </section>
+</main>
+</body>
+</html>

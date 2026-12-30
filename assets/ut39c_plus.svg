@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 570" role="img" aria-labelledby="title desc">
+    <title id="title">UT39C+ 通断自检面板定位图</title>
+    <desc id="desc">旋钮窄端朝左，指向 400 欧与 10 毫法之间的共用档。左下 10A 留空，中间 COM 插黑笔，右下多功能孔插红笔。上方左键切换通断和二极管。</desc>
+    <defs>
+        <linearGradient id="rim" x2="0" y2="1">
+            <stop stop-color="#eb443e"/><stop offset="1" stop-color="#be3029"/>
+        </linearGradient>
+        <linearGradient id="dial" x2=".6" y2=".95">
+            <stop stop-color="#647074"/><stop offset="1" stop-color="#252f31"/>
+        </linearGradient>
+        <g id="jack">
+            <circle r="21" fill="#192224" stroke="#a0aba9" stroke-width="1.3"/>
+            <circle r="16" fill="#343d40" stroke="#0f181a" stroke-width="2"/>
+            <circle r="9" fill="#0b1112" stroke="#a1a7a1"/>
+        </g>
+    </defs>
+    <rect x="6" y="3" width="348" height="523" rx="34" fill="url(#rim)"/>
+    <rect x="18" y="13" width="324" height="502" rx="24" fill="#303c3e" stroke="#8e2f28" stroke-width="2"/>
+    <g font-family="sans-serif" font-size="15" text-anchor="middle" fill="#f2f6f4">
+        <text x="180" y="36" font-size="16" font-weight="bold" letter-spacing="2">UT39C+</text>
+        <rect x="39" y="47" width="282" height="73" rx="8" fill="#131e22"/>
+        <rect x="45" y="53" width="270" height="61" rx="4" fill="#cad3bd"/>
+        <text x="180" y="90" fill="#53614f" font-size="15">面板示意 · 省略读数</text>
+        <rect x="42" y="136" width="87" height="34" rx="6" fill="#ffcd50" stroke="#111e1f" stroke-width="2"/>
+        <text x="85.5" y="158" fill="#1e2c30" font-weight="bold">SEL/REL</text>
+        <rect x="143" y="136" width="82" height="34" rx="6" fill="#5892a9" stroke="#111e1f" stroke-width="2"/>
+        <text x="184" y="158" font-weight="bold">HOLD</text>
+        <g fill="#152023" stroke="#879894">
+            <circle cx="274" cy="140" r="5"/><circle cx="262" cy="151" r="5"/>
+            <circle cx="286" cy="151" r="5"/><circle cx="274" cy="162" r="5"/>
+        </g>
+        <text x="301" y="154" text-anchor="start" font-size="12">hFE</text>
+        <path d="M254 176H294L274 184Z" fill="#ff9289" stroke="#e3bbb0"/>
+        <text x="180" y="203" font-weight="bold">OFF</text>
+        <text x="244" y="217" font-size="19">V~</text>
+        <text x="294" y="261">NCV</text>
+        <text x="302" y="324" font-size="19">V</text>
+        <path d="M311 313h17m-17 6h4m2 0h5m2 0h4" fill="none" stroke="#f2f6f4" stroke-width="2"/>
+        <text x="278" y="389">hFE</text>
+        <text x="211" y="426" font-size="18">A~</text>
+        <text x="120" y="419" font-size="17">A</text>
+        <path d="M129 409h16m-16 6h4m2 0h4m2 0h4" fill="none" stroke="#f2f6f4" stroke-width="2"/>
+        <text x="77" y="388">°F/°C</text>
+        <text x="62" y="366">Hz</text>
+        <text x="53" y="342">10mF</text>
+        <rect x="24" y="295" width="53" height="28" rx="5" fill="#ffcd50"/>
+        <path d="M28 309h20m-16-7 11 7-11 7zM43 301v16M54 306q3 3 0 6m5-10q7 7 0 14m5-17q10 10 0 20" stroke="#242c29" fill="none" stroke-width="1.8"/>
+        <text x="52" y="286">400 Ω</text>
+        <text x="103" y="229" font-size="19">Ω</text>
+        <circle cx="180.0" cy="215.0" r="2.1" fill="#c5cecd"/>
+        <circle cx="200.9" cy="217.4" r="2.1" fill="#c5cecd"/>
+        <circle cx="220.8" cy="224.3" r="2.1" fill="#c5cecd"/>
+        <circle cx="238.6" cy="235.5" r="2.1" fill="#c5cecd"/>
+        <circle cx="253.5" cy="250.4" r="2.1" fill="#c5cecd"/>
+        <circle cx="264.7" cy="268.2" r="2.1" fill="#c5cecd"/>
+        <circle cx="271.6" cy="288.1" r="2.1" fill="#c5cecd"/>
+        <circle cx="274.0" cy="309.0" r="2.1" fill="#c5cecd"/>
+        <circle cx="271.6" cy="329.9" r="2.1" fill="#c5cecd"/>
+        <circle cx="264.7" cy="349.8" r="2.1" fill="#c5cecd"/>
+        <circle cx="253.5" cy="367.6" r="2.1" fill="#c5cecd"/>
+        <circle cx="238.6" cy="382.5" r="2.1" fill="#c5cecd"/>
+        <circle cx="220.8" cy="393.7" r="2.1" fill="#c5cecd"/>
+        <circle cx="200.9" cy="400.6" r="2.1" fill="#c5cecd"/>
+        <circle cx="180.0" cy="403.0" r="2.1" fill="#c5cecd"/>
+        <circle cx="159.1" cy="400.6" r="2.1" fill="#c5cecd"/>
+        <circle cx="139.2" cy="393.7" r="2.1" fill="#c5cecd"/>
+        <circle cx="121.4" cy="382.5" r="2.1" fill="#c5cecd"/>
+        <circle cx="106.5" cy="367.6" r="2.1" fill="#c5cecd"/>
+        <circle cx="95.3" cy="349.8" r="2.1" fill="#c5cecd"/>
+        <circle cx="88.4" cy="329.9" r="2.1" fill="#c5cecd"/>
+        <circle cx="86.0" cy="309.0" r="4.7" fill="#ffc639"/>
+        <circle cx="88.4" cy="288.1" r="2.1" fill="#c5cecd"/>
+        <circle cx="95.3" cy="268.2" r="2.1" fill="#c5cecd"/>
+        <circle cx="106.5" cy="250.4" r="2.1" fill="#c5cecd"/>
+        <circle cx="121.4" cy="235.5" r="2.1" fill="#c5cecd"/>
+        <circle cx="139.2" cy="224.3" r="2.1" fill="#c5cecd"/>
+        <circle cx="159.1" cy="217.4" r="2.1" fill="#c5cecd"/>
+        <circle cx="180" cy="309" r="85" fill="url(#dial)" stroke="#10181a" stroke-width="4"/>
+        <circle cx="180" cy="309" r="76" fill="none" stroke="#75817f" stroke-width="1.5"/>
+        <path d="M98 301L252 291Q262 309 252 327L98 317Z" fill="#697879" stroke="#1c282b" stroke-width="3"/>
+        <path d="M97 309H151" stroke="#ffcd50" stroke-width="5"/>
+        <path d="M96 309L109 303V315Z" fill="#ffcd50"/>
+        <text x="82" y="453">10A</text><text x="180" y="453">COM</text><text x="278" y="453" font-size="14">VΩ μA mA °C</text>
+        <use href="#jack" x="82" y="482"/><use href="#jack" x="180" y="482"/><use href="#jack" x="278" y="482"/>
+        <rect x="169" y="472" width="22" height="40" rx="8" stroke="#bcc8c6" fill="#151f22"/>
+        <rect x="267" y="472" width="22" height="40" rx="8" stroke="#ffb7a5" fill="#dc392b"/>
+        <path d="M180 502v36" stroke="#151f22" stroke-width="9"/>
+        <path d="M278 502v36" stroke="#dc392b" stroke-width="9"/>
+        <g font-size="17" font-weight="bold">
+            <text x="82" y="559" fill="#55645f">留空</text><text x="180" y="559" fill="#182f30">黑笔</text><text x="278" y="559" fill="#b12920">红笔</text>
+        </g>
+    </g>
+</svg>

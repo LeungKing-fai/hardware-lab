@@ -1,6 +1,6 @@
 # 选型、采购与盘点
 
-[物料目录](README.md) · [开发板档案示例](parts/mat_000001_esp32s3/README.md) · [实验用料示例](../examples/esp32/esp32s3_hello/README.md#硬件准备)
+[物料目录][materials] · [开发板档案示例][board] · [实验用料示例][serial_parts]
 
 ## 物料编号
 
@@ -12,7 +12,7 @@
 
 在 `materials/local/purchases.md` 逐单记录日期、店铺链接、货号、规格、数量、单价、行金额、运费、优惠与实付。复购另记一笔，差额不明时单列。
 
-[组合装](parts/components.md#组合装)按整包记价，按实际规格分开入库。
+[组合装][assortment]按整包记价，按实际规格分开入库。
 
 ## 库存与库位
 
@@ -30,3 +30,8 @@
 ## 项目用料
 
 BOM 按编号列出规格、用量和替代条件。合并需求后扣除可用量，按缺口和最小包装估算采购费用。数量不明时先清点。
+
+[materials]: README.md
+[board]: parts/mat_000001_esp32s3/README.md
+[serial_parts]: ../examples/esp32/esp32s3_hello/README.md#硬件准备
+[assortment]: parts/components.md#组合装

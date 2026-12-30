@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 720 520" width="720" height="520" role="img" aria-labelledby="title desc">
+    <title id="title">按键松开和按下时，上拉与下拉电路的 GPIO 读值</title>
+    <desc id="desc">从不同触点各取一脚。上拉电阻接 3.3 V，松开读 1，按下接地读 0。下拉电阻接地，松开读 0，按下接 3.3 V 读 1。电阻取 10 千欧，GPIO 为高阻输入。</desc>
+    <style>
+        text { font: 15px "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; fill: #233c3b }
+        .title { font-size: 19px; font-weight: 700 }
+        .note { font-size: 13px; fill: #455b59 }
+        .reading { font-size: 25px; font-weight: 700 }
+        .high { color: #ac431f }
+        .low { color: #05685c }
+        .level { fill: currentColor; font-weight: 700 }
+        path, rect, circle { stroke-linecap: round; stroke-linejoin: round }
+        .wire { stroke: currentColor; stroke-width: 2.7; fill: none }
+        .terminal { fill: #fff; stroke: #233c3b; stroke-width: 2.3 }
+    </style>
+    <defs>
+        <g id="frame">
+            <rect x="1" y="1" width="358" height="258" fill="#fffefa" rx="10" stroke="#d0dbd5"/>
+            <path d="M17 43H343" stroke="#e0e5df"/>
+            <path d="M95 71h28m-14 0v17" stroke="#ac431f" stroke-width="2.6"/>
+            <text x="109" y="63" text-anchor="middle" class="high level">3.3 V</text>
+            <path d="M109 199v18m-14 0h28m-23 6h18m-13 6h8" stroke="#05685c" stroke-width="2.6"/>
+            <text x="109" y="248" text-anchor="middle" class="low level">GND · 0 V</text>
+        </g>
+        <g id="node">
+            <path d="M109 130v27m0-14h87" class="wire"/>
+            <circle cx="109" cy="143" r="5.2" fill="currentColor"/>
+            <text x="130" y="134" class="level">A</text>
+            <rect x="196" y="93" width="142" height="100" rx="10" fill="currentColor" fill-opacity=".065" stroke="currentColor" stroke-opacity=".32"/>
+            <text x="267" y="117" text-anchor="middle" class="note">GPIO 输入</text>
+        </g>
+        <g id="hi" class="high">
+            <use xlink:href="#node"/>
+            <text x="267" y="149" class="level reading" text-anchor="middle">3.3 V</text>
+            <text x="267" y="179" text-anchor="middle" class="level">高电平 · 读 1</text>
+        </g>
+        <g id="lo" class="low">
+            <use xlink:href="#node"/>
+            <text x="267" y="149" class="level reading" text-anchor="middle">0 V</text>
+            <text x="267" y="179" text-anchor="middle" class="level">低电平 · 读 0</text>
+        </g>
+        <g id="resistor">
+            <rect x="101" y="0" width="16" height="42" stroke="#233c3b" stroke-width="2.4" fill="#eef1e8"/>
+            <text x="87" y="27" text-anchor="end">10 kΩ</text>
+        </g>
+        <g id="ends">
+            <circle cx="109" cy="0" r="4.5" class="terminal"/>
+            <circle cx="109" cy="42" r="4.5" class="terminal"/>
+            <text x="68" y="27" text-anchor="end">按键</text>
+        </g>
+        <g id="open">
+            <path d="M109 42L83 8" stroke="#233c3b" stroke-width="2.8"/>
+            <use xlink:href="#ends"/>
+        </g>
+        <g id="closed">
+            <path d="M109 42V0" class="wire"/>
+            <use xlink:href="#ends"/>
+        </g>
+        <g id="up">
+            <use xlink:href="#frame"/>
+            <use xlink:href="#resistor" y="88"/>
+            <text x="20" y="29" class="title">上拉</text>
+            <text x="339" y="28" text-anchor="end" class="note">电阻接电源</text>
+        </g>
+        <g id="down">
+            <use xlink:href="#frame"/>
+            <use xlink:href="#resistor" y="157"/>
+            <text x="20" y="29" class="title">下拉</text>
+            <text x="339" y="28" text-anchor="end" class="note">电阻接地</text>
+        </g>
+        <g id="off">
+            <text x="73" y="29">／ 松开</text>
+            <text x="267" y="223" text-anchor="middle" class="note">电阻电流 0 mA</text>
+        </g>
+        <g id="on">
+            <text x="73" y="29">／ 按下</text>
+            <text x="267" y="223" text-anchor="middle" class="note">电阻电流 0.33 mA</text>
+        </g>
+    </defs>
+    <g>
+        <use xlink:href="#up"/><use xlink:href="#off"/>
+        <use xlink:href="#hi"/><use xlink:href="#open" y="157"/>
+    </g>
+    <g transform="translate(360 0)">
+        <use xlink:href="#down"/><use xlink:href="#off"/>
+        <use xlink:href="#lo"/><use xlink:href="#open" y="88"/>
+    </g>
+    <g transform="translate(0 260)">
+        <use xlink:href="#up"/><use xlink:href="#on"/>
+        <use xlink:href="#lo"/><use xlink:href="#closed" y="157" class="low"/>
+    </g>
+    <g transform="translate(360 260)">
+        <use xlink:href="#down"/><use xlink:href="#on"/>
+        <use xlink:href="#hi"/><use xlink:href="#closed" y="88" class="high"/>
+    </g>
+</svg>

@@ -12,11 +12,11 @@
 
 克隆仓库后需单独安装 SDK 和工具链。本机用 ESP-IDF Installation Manager（EIM）管理 `sdk/esp-idf/v6.1.1/` 和 `~/.espressif/`。只编译固件时可跳过排版和命名检查工具。
 
-[Makefile](../Makefile) 默认加载 `~/.espressif/tools/activate_idf_v6.1.1.sh`。激活脚本或工具位置不同时，可在终端设置 `IDF_ACTIVATE`、`CLANG_FORMAT` 和 `CLANG_TIDY`，分别指向对应脚本或可执行文件。
+[Makefile][makefile] 默认加载 `~/.espressif/tools/activate_idf_v6.1.1.sh`。激活脚本或工具位置不同时，可在终端设置 `IDF_ACTIVATE`、`CLANG_FORMAT` 和 `CLANG_TIDY`，分别指向对应脚本或可执行文件。
 
 ## 选择工程
 
-首次编译可直接按[快速开始](../README.md#快速开始)操作。运行 `make list` 查看工程相对路径，星号与 `make current` 都表示本次生效的工程。找不到工程时，先核对[目录结构](project_conventions.md#目录组织)，再检查 `CMakeLists.txt` 是否直接使用 `include($ENV{IDF_PATH}/tools/cmake/project.cmake)` 或对应的 `${IDF_PATH}` 写法。
+首次编译可直接按[快速开始][quick_start]操作。运行 `make list` 查看工程相对路径，星号与 `make current` 都表示本次生效的工程。找不到工程时，先核对[目录结构][layout]，再检查 `CMakeLists.txt` 是否直接使用 `include($ENV{IDF_PATH}/tools/cmake/project.cmake)` 或对应的 `${IDF_PATH}` 写法。
 
 - **持续使用**　运行 `make select PROJECT=<path>`，将 `<path>` 换成列表中的相对路径。后续命令沿用此选择，`make current` 可核对路径。
 - **临时使用**　例如 `make build PROJECT=examples/esp32/esp32s3_hello` 仅对本次编译生效。命令行指定的 `PROJECT` 优先于同名环境变量，两者都优先于已保存的选择。若之前执行过 `export PROJECT=…`，用 `unset PROJECT` 恢复已保存的选择。
@@ -57,3 +57,7 @@ idf.py build
 - 给上述目标加 `-all` 可检查或格式化全仓，例如 `make lint-all`。全仓命令不接受 `PROJECT`。
 
 排版检查扫描工程的 `main/`、`src/`、`include/` 和 `components/`，全仓排版还包含根目录的共享 `components/`。命名检查按 ESP-IDF 工程逐个运行，只检查参与编译的自写代码和引用的共享组件。检查结束后，临时的 Clang 编译数据库和配置副本自动清理。
+
+[makefile]: ../Makefile
+[quick_start]: ../README.md#快速开始
+[layout]: project_conventions.md#目录组织

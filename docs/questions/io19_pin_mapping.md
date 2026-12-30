@@ -1,6 +1,6 @@
 # 为什么 IO19 是模组第 13 脚，却接到排针第 20 脚？
 
-在[ESP32-S3 开发板（MAT-000001）](../../materials/parts/mat_000001_esp32s3/README.md)上，**13 和 20 分别是两个器件的管脚编号，19 是 GPIO 的编号**。模组和排针各自编号，板上的铜线把这两个管脚连在一起。
+在[ESP32-S3 开发板（MAT-000001）][board]上，**13 和 20 分别是两个器件的管脚编号，19 是 GPIO 的编号**。模组和排针各自编号，板上的铜线把这两个管脚连在一起。
 
 ## 顺着原理图找一遍
 
@@ -51,8 +51,9 @@ U3.13 (IO19) ── GPIO19 ──┬── H2.20
 
 沿蓝色网络名查找，得到 `H2.19 → GPIO20 → U3.14（IO20）`。再看 `U3.19`，它的名称是 `IO11`。这就是为什么说「第 19 脚」时还需要说明器件。
 
+[board]: ../../materials/parts/mat_000001_esp32s3/README.md
 [schematic]: ../../materials/parts/mat_000001_esp32s3/schematic.pdf
-[pinout]: ../../materials/parts/mat_000001_esp32s3/pinout.jpg
 [layout]: https://documentation.espressif.com/esp32-s3_wroom-1_wroom-1u_datasheet_cn.pdf#page=10
 [pins]: https://documentation.espressif.com/esp32-s3_wroom-1_wroom-1u_datasheet_cn.pdf#page=11
+[pinout]: ../../materials/parts/mat_000001_esp32s3/pinout.jpg
 [gpio]: https://docs.espressif.com/projects/esp-idf/zh_CN/stable/esp32s3/api-reference/peripherals/gpio.html
